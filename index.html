@@ -13,11 +13,20 @@
 .right{display:flex;flex-direction:column;gap:18px}.hero{padding:23px}.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.hero h2{font-size:17px;margin:0 0 6px}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.mode-row{display:flex;gap:8px;margin:18px 0 14px}.mode{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:11px;background:#0d141d;cursor:pointer;transition:.16s}.mode:hover{border-color:#496182}.mode.active{border-color:#719eff;background:#18263a;box-shadow:inset 0 0 0 1px #719eff33}.mode b{display:block;font-size:12px}.mode span{font-size:10px;color:var(--muted)}.action-row{display:flex;gap:8px;flex-wrap:wrap}.action-row .btn.primary{flex:1}.notice{font-size:11px;color:var(--muted);margin-top:10px;min-height:16px}
 .result-panel{min-height:240px}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.result-head h2{margin:0}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141d}.team-title{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:#172235;border-bottom:1px solid var(--line)}.team-title strong{font-size:13px}.team-title span{font-size:10px;color:var(--muted)}.team-b .team-title{background:#211d35}.members{padding:8px 11px;display:flex;flex-direction:column;gap:5px;min-height:90px}.member{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-radius:8px;background:#141d29;font-size:12px}.member.hidden{color:#647184}.member .reveal{font-size:10px;color:var(--accent);cursor:pointer;border:0;background:none;font-weight:800}.result-empty{padding:38px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
 .ladder-wrap{overflow:hidden}.ladder-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}.ladder-top h2{margin:0}.ladder-top span{font-size:11px;color:var(--muted)}.ladder{width:100%;display:block;background:#0b1119;border:1px solid #253143;border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.ladder-node{cursor:pointer;transition:opacity .15s}.ladder-node:hover rect{stroke:#77a9ff;fill:#1b283b}.ladder-node:active rect{fill:#24354e}.ladder-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px}.ladder-actions{display:flex;gap:8px;margin-top:12px}.ladder-actions .btn{flex:1}
-.ladder-stage{position:relative}.ladder-summary-overlay{position:absolute;inset:0;background:rgba(11,17,25,.94);backdrop-filter:blur(6px);border:1px solid #354966;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center;gap:14px;animation:fadePop .24s ease-out}.ladder-summary-overlay.hidden{display:none}@keyframes fadePop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}.summary-badge{font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--gold);background:#2a2315;border:1px solid #594722;padding:4px 10px;border-radius:999px}.summary-line{font-size:19px;font-weight:800;line-height:1.55;word-break:keep-all}.summary-line.team-a-line{color:#9bc4ff}.summary-line.team-b-line{color:#c4b8ff}.summary-names{color:#ffffff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:4px}.summary-sub{font-size:12px;color:var(--muted);margin-top:2px}.summary-close{margin-top:4px;font-size:11px;padding:7px 14px}
+
+/* 큰 팝업 모달 스타일 */
+.result-modal-backdrop{position:fixed;inset:0;background:rgba(5,8,14,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;animation:backdropIn .18s ease-out}.result-modal-backdrop.hidden{display:none}@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+.result-modal{width:100%;max-width:780px;background:linear-gradient(180deg,#182230,#101722);border:1px solid #394d6b;border-radius:22px;padding:24px 26px;box-shadow:0 28px 80px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:16px;animation:modalPop .22s cubic-bezier(.16,1,.3,1)}@keyframes modalPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.modal-title-wrap{display:flex;align-items:center;gap:10px}.modal-title-wrap h3{margin:0;font-size:19px;letter-spacing:.2px}
+.summary-badge{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--gold);background:#2a2315;border:1px solid #594722;padding:5px 11px;border-radius:999px}
+.modal-text-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-text-card{background:#0d141e;border:1px solid #29384e;border-radius:13px;padding:13px 15px;font-size:14px;line-height:1.6}.modal-text-card.a{border-color:#2e4b75}.modal-text-card.a b{color:#83b6ff}.modal-text-card.b{border-color:#44376e}.modal-text-card.b b{color:#b3a6ff}
+.modal-table-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal-team-box{border:1px solid #2b3a50;border-radius:15px;background:#0d141d;overflow:hidden}.modal-team-head{padding:12px 16px;font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;background:#172235;border-bottom:1px solid #2b3a50;color:#9bc4ff}.modal-team-box.b .modal-team-head{background:#211d35;color:#c4b8ff}.modal-list{padding:10px 12px;display:flex;flex-direction:column;gap:7px}.modal-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:9px;background:#141e2b;font-size:14px;font-weight:600}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
+
 .footer{text-align:center;color:#586577;font-size:10px;margin-top:24px;letter-spacing:.5px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e8f0ff;color:#101827;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:800;transition:.2s;pointer-events:none;box-shadow:0 10px 30px #0006;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e8f0ff;color:#101827;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:800;transition:.2s;pointer-events:none;box-shadow:0 10px 30px #0006;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.player-list{max-height:260px}.wrap{padding:22px 14px 40px}}
-@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.teams{grid-template-columns:1fr}.mode-row{flex-direction:column}.form-grid{grid-template-columns:1fr 105px}.panel{padding:16px}.hero{padding:18px}.summary-line{font-size:16px}}
+@media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.teams,.modal-text-grid,.modal-table-grid{grid-template-columns:1fr}.mode-row{flex-direction:column}.form-grid{grid-template-columns:1fr 105px}.panel{padding:16px}.hero{padding:18px}.result-modal{padding:18px;border-radius:18px}.modal-title-wrap h3{font-size:16px}}
 </style>
 </head>
 <body>
@@ -67,10 +76,7 @@
 
       <section class="panel ladder-wrap">
         <div class="ladder-top"><h2>사다리 타기</h2><span id="ladderStatus">추첨 후 실행 가능</span></div>
-        <div class="ladder-stage">
-          <svg class="ladder" id="ladderSvg" viewBox="0 0 760 365" role="img" aria-label="사다리 타기 애니메이션"></svg>
-          <div class="ladder-summary-overlay hidden" id="ladderSummaryOverlay" aria-live="polite"></div>
-        </div>
+        <svg class="ladder" id="ladderSvg" viewBox="0 0 760 365" role="img" aria-label="사다리 타기 애니메이션"></svg>
         <div class="ladder-caption"><span>START (이름 클릭 시 개별 확인)</span><span>경로를 따라 팀 결과를 확인해</span><span>FINISH</span></div>
         <div class="ladder-actions"><button class="btn" id="viewAllSummaryBtn" disabled>전체 결과 보기</button><button class="btn" id="nextPlayerBtn" disabled>다음 결과 공개</button></div>
       </section>
@@ -78,6 +84,12 @@
   </main>
   <div class="footer">TEAM RANDOM · RUN LOCALLY · YOUR DATA STAYS IN THIS BROWSER</div>
 </div>
+
+<!-- 큰 팝업 결과 모달 -->
+<div class="result-modal-backdrop hidden" id="resultModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+  <div class="result-modal" id="resultModal"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
 (() => {
@@ -97,33 +109,68 @@
   const toast = msg => { $('toast').textContent=msg; $('toast').classList.add('show'); setTimeout(()=>$('toast').classList.remove('show'),1900); };
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  function hideSummaryOverlay(){
-    const el = $('ladderSummaryOverlay');
-    if(el){
-      el.classList.add('hidden');
-      el.innerHTML = '';
-    }
+  function hideResultModal(){
+    const backdrop = $('resultModalBackdrop');
+    const modal = $('resultModal');
+    if(backdrop) backdrop.classList.add('hidden');
+    if(modal) modal.innerHTML = '';
   }
 
-  function showSummaryOverlay(){
+  function showResultModal(){
     if(!result) return;
-    const el = $('ladderSummaryOverlay');
-    if(!el) return;
-    const teamANames = result.teams[0].map(p => esc(p.name)).join(', ');
-    const teamBNames = result.teams[1].map(p => esc(p.name)).join(', ');
-    el.innerHTML = `
-      <div class="summary-badge">FINAL TEAM RESULT</div>
-      <div class="summary-line team-a-line"><span class="summary-names">${teamANames}</span> 는 TEAM A!</div>
-      <div class="summary-line team-b-line">나머지 4명 (<span class="summary-names">${teamBNames}</span>) 은 TEAM B!</div>
-      <div class="summary-sub">상단 추첨 결과표에도 전체 명단이 공개되었습니다.</div>
-      <button class="btn small summary-close" id="closeSummaryBtn" type="button">사다리 다시 보기</button>
+    const backdrop = $('resultModalBackdrop');
+    const modal = $('resultModal');
+    if(!backdrop || !modal) return;
+
+    const teamA = result.teams[0];
+    const teamB = result.teams[1];
+    const teamAText = teamA.map(p => esc(p.name)).join(', ');
+    const teamBText = teamB.map(p => esc(p.name)).join(', ');
+
+    const renderRows = team => team.map(p =>
+      `<div class="modal-row"><span>${esc(p.name)}</span><span class="tier-pill ${tierClass(p.tier)}">${p.tier}티어</span></div>`
+    ).join('');
+
+    modal.innerHTML = `
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <span class="summary-badge">TEAM RESULT</span>
+          <h3 id="modalHeading">전체 팀 배정 결과</h3>
+        </div>
+        <button class="btn small" id="closeModalTopBtn" type="button">닫기</button>
+      </div>
+      <div class="modal-text-grid">
+        <div class="modal-text-card a"><b>TEAM A (${teamA.length}명):</b> ${teamAText}</div>
+        <div class="modal-text-card b"><b>TEAM B (${teamB.length}명):</b> ${teamBText}</div>
+      </div>
+      <div class="modal-table-grid">
+        <div class="modal-team-box a">
+          <div class="modal-team-head"><strong>TEAM A</strong><span>${teamA.length} PLAYERS</span></div>
+          <div class="modal-list">${renderRows(teamA)}</div>
+        </div>
+        <div class="modal-team-box b">
+          <div class="modal-team-head"><strong>TEAM B</strong><span>${teamB.length} PLAYERS</span></div>
+          <div class="modal-list">${renderRows(teamB)}</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn primary" id="closeModalBottomBtn" type="button">확인</button>
+      </div>
     `;
-    el.classList.remove('hidden');
-    $('closeSummaryBtn').onclick = () => {
-      hideSummaryOverlay();
-      renderLadderScene();
-    };
+
+    backdrop.classList.remove('hidden');
+    $('closeModalTopBtn').onclick = hideResultModal;
+    $('closeModalBottomBtn').onclick = hideResultModal;
   }
+
+  $('resultModalBackdrop').addEventListener('click', e => {
+    if(e.target === $('resultModalBackdrop')) hideResultModal();
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && !$('resultModalBackdrop').classList.contains('hidden')){
+      hideResultModal();
+    }
+  });
 
   function renderPlayers(){
     $('playerCount').textContent=`${players.length} / 8명`;
@@ -210,7 +257,7 @@
 
   function clearResult(doSave=true){
     stopAnimation();
-    hideSummaryOverlay();
+    hideResultModal();
     result=null;
     revealed=Array(8).fill(false);
     ladderPaths=[];
@@ -291,7 +338,7 @@
 
   function drawTeams(){
     stopAnimation();
-    hideSummaryOverlay();
+    hideResultModal();
     if(players.length !== 8){
       toast(mode === 'balanced'
         ? '티어 밸런스 추첨은 총 8명의 참가자가 필요해.'
@@ -345,24 +392,23 @@
     save();
   };
 
-  // '전체 결과 보기' 버튼: 사다리가 있던 영역에 A팀 / B팀 전체 결과를 한 번에 표시
+  // '전체 결과 보기' 버튼: 큰 팝업 모달로 TEAM A / TEAM B 좌우 표와 안내 글 띄우기
   $('viewAllSummaryBtn').onclick=()=>{
     if(!result) return;
     stopAnimation();
     revealed = Array(8).fill(true);
     renderResults();
     renderLadderScene();
-    showSummaryOverlay();
+    showResultModal();
     $('ladderStatus').textContent = '전체 결과 공개 완료';
     $('viewAllSummaryBtn').disabled = false;
     $('nextPlayerBtn').disabled = true;
     save();
   };
 
-  // 다음 미공개 참가자 1명을 사다리 애니메이션과 함께 공개
   $('nextPlayerBtn').onclick=async()=>{
     if(!result || ladderRunning) return;
-    hideSummaryOverlay();
+    hideResultModal();
     const nextIdx = revealed.findIndex(v => !v);
     if(nextIdx === -1) return;
     await runSingleLadder(nextIdx);
@@ -481,7 +527,7 @@
       const handler = async (e) => {
         e.preventDefault();
         if(!result) return;
-        hideSummaryOverlay();
+        hideResultModal();
         const idx = +node.dataset.node;
         await runSingleLadder(idx);
       };
@@ -526,7 +572,7 @@
 
   function makeLadder(){
     if(!result) return;
-    hideSummaryOverlay();
+    hideResultModal();
     ladderData = buildRungsForResult(result);
     ladderPaths = result.all.map((p, i) => tracePath(i, ladderData));
     renderLadderScene();
