@@ -5,26 +5,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TEAM RANDOM 2.0</title>
 <style>
-:root{--bg:#0b0e13;--panel:#121821;--panel2:#171f2b;--line:#273242;--text:#eef3fa;--muted:#8d9bad;--accent:#77a9ff;--accent2:#9b8cff;--good:#63d6a2;--danger:#ff7474;--gold:#f4c66a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1c2a40 0%,#0b0e13 58%);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;min-height:100vh}
-.wrap{max-width:1180px;margin:auto;padding:34px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:13px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#7aaeff,#917aff);display:grid;place-items:center;color:#08101e;font-weight:1000;font-size:19px;box-shadow:0 8px 28px #719fff33}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:800}.brand h1{font-size:22px;letter-spacing:1.5px;margin:2px 0 0}.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px #63d6a277}
-.layout{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#151d28,#111720);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:0 16px 45px #0003}.panel h2{font-size:15px;margin:0 0 17px;letter-spacing:.2px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.section-head h2{margin:0}.count{color:var(--muted);font-size:12px}.field-label{display:block;font-size:12px;color:var(--muted);margin:0 0 8px}.input-row{display:flex;gap:8px}.input,select,textarea{width:100%;background:#0c121a;border:1px solid #2a3647;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;outline:none}.input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #77a9ff18}select{cursor:pointer}.btn{border:1px solid #34445a;background:#202b3a;color:var(--text);padding:10px 13px;border-radius:10px;font-weight:750;font-size:12px;cursor:pointer;transition:.18s;white-space:nowrap}.btn:hover:not(:disabled){transform:translateY(-1px);border-color:#6b8fbe;background:#29384b}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.primary{background:linear-gradient(135deg,#77a9ff,#8f8bff);border:0;color:#08111f}.btn.primary:hover:not(:disabled){filter:brightness(1.08)}.btn.ghost{background:transparent}.btn.danger{color:#ff9292;border-color:#60363c;background:#24171b}.btn.small{padding:7px 9px;font-size:11px}.form-grid{display:grid;grid-template-columns:1fr 112px;gap:8px;margin-bottom:12px}.divider{height:1px;background:var(--line);margin:19px 0}.bulk{min-height:100px;resize:vertical;line-height:1.6}.hint{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 0}.tier-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 15px}.tier-box{background:#0d141d;border:1px solid var(--line);border-radius:10px;padding:9px 7px;text-align:center}.tier-box b{display:block;font-size:16px}.tier-box span{font-size:10px;color:var(--muted)}.tier-box:nth-child(1) b{color:#83b6ff}.tier-box:nth-child(2) b{color:#9f9aff}.tier-box:nth-child(3) b{color:#e5bd78}.tier-box:nth-child(4) b{color:#9dd9bd}
-.player-list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow:auto;padding-right:3px}.player{display:flex;align-items:center;gap:9px;background:#0d141d;border:1px solid #202b39;padding:9px 10px;border-radius:10px}.player-name{font-size:13px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tier-pill{font-size:10px;font-weight:800;padding:4px 7px;border-radius:6px;background:#1d2c40;color:#8ebcff}.tier-pill.t2{background:#28253e;color:#b0a8ff}.tier-pill.t3{background:#392f20;color:#e9c47e}.tier-pill.t4{background:#20382f;color:#9be0bd}.empty{border:1px dashed #344153;border-radius:12px;padding:25px 12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
-.right{display:flex;flex-direction:column;gap:18px}.hero{padding:23px}.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.hero h2{font-size:17px;margin:0 0 6px}.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.mode-row{display:flex;gap:8px;margin:18px 0 14px}.mode{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:11px;background:#0d141d;cursor:pointer;transition:.16s}.mode:hover{border-color:#496182}.mode.active{border-color:#719eff;background:#18263a;box-shadow:inset 0 0 0 1px #719eff33}.mode b{display:block;font-size:12px}.mode span{font-size:10px;color:var(--muted)}.action-row{display:flex;gap:8px;flex-wrap:wrap}.action-row .btn.primary{flex:1}.notice{font-size:11px;color:var(--muted);margin-top:10px;min-height:16px}
-.result-panel{min-height:240px}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.result-head h2{margin:0}.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0d141d}.team-title{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:#172235;border-bottom:1px solid var(--line)}.team-title strong{font-size:13px}.team-title span{font-size:10px;color:var(--muted)}.team-b .team-title{background:#211d35}.members{padding:8px 11px;display:flex;flex-direction:column;gap:5px;min-height:90px}.member{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-radius:8px;background:#141d29;font-size:12px}.member.hidden{color:#647184}.member .reveal{font-size:10px;color:var(--accent);cursor:pointer;border:0;background:none;font-weight:800}.result-empty{padding:38px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
-.ladder-wrap{overflow:hidden}.ladder-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}.ladder-top h2{margin:0}.ladder-top span{font-size:11px;color:var(--muted)}.ladder{width:100%;display:block;background:#0b1119;border:1px solid #253143;border-radius:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.ladder-node{cursor:pointer;transition:opacity .15s}.ladder-node:hover rect{stroke:#77a9ff;fill:#1b283b}.ladder-node:active rect{fill:#24354e}.ladder-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px}.ladder-actions{display:flex;gap:8px;margin-top:12px}.ladder-actions .btn{flex:1}
+:root{
+  --bg:#0b0e13;
+  --bg-grad:radial-gradient(ellipse at 50% -20%,#1c2a40 0%,#0b0e13 58%);
+  --panel:#121821;
+  --panel-grad:linear-gradient(180deg,#151d28,#111720);
+  --panel2:#171f2b;
+  --sub-bg:#0d141d;
+  --sub-border:#202b39;
+  --input-bg:#0c121a;
+  --input-border:#2a3647;
+  --line:#273242;
+  --text:#eef3fa;
+  --muted:#8d9bad;
+  --accent:#77a9ff;
+  --accent2:#9b8cff;
+  --good:#63d6a2;
+  --danger:#ff7474;
+  --gold:#f4c66a;
+  --btn-bg:#202b3a;
+  --btn-border:#34445a;
+  --btn-hover-bg:#29384b;
+  --btn-hover-border:#6b8fbe;
+  --mode-active-bg:#18263a;
+  --team-a-head:#172235;
+  --team-b-head:#211d35;
+  --member-bg:#141d29;
+  --ladder-bg:#0b1119;
+  --ladder-border:#253143;
+  --ladder-rail:#43536a;
+  --ladder-rung:#91a5c0;
+  --node-bg:#131c29;
+  --node-border:#3c506b;
+  --node-done-bg:#142622;
+  --node-done-border:#63d6a2;
+  --node-done-text:#8be8be;
+  --shadow:0 16px 45px #0003;
+  --modal-bg:linear-gradient(180deg,#182230,#101722);
+  --modal-border:#394d6b;
+  --modal-card-bg:#0d141e;
+  --modal-row-bg:#141e2b;
+  --toast-bg:#e8f0ff;
+  --toast-text:#101827;
+}
+body.light{
+  --bg:#f2f5fa;
+  --bg-grad:radial-gradient(ellipse at 50% -20%,#dce7f7 0%,#f2f5fa 60%);
+  --panel:#ffffff;
+  --panel-grad:linear-gradient(180deg,#ffffff,#f8fafd);
+  --panel2:#eef3fa;
+  --sub-bg:#f4f7fc;
+  --sub-border:#dce4f0;
+  --input-bg:#ffffff;
+  --input-border:#cbd6e6;
+  --line:#dce4f0;
+  --text:#152033;
+  --muted:#5c6c82;
+  --accent:#3b76e8;
+  --accent2:#725ce8;
+  --good:#189e64;
+  --danger:#dc4c4c;
+  --gold:#c88719;
+  --btn-bg:#eef3fa;
+  --btn-border:#c8d4e6;
+  --btn-hover-bg:#e1eaf7;
+  --btn-hover-border:#8aa7d6;
+  --mode-active-bg:#e7f0ff;
+  --team-a-head:#e8f0fe;
+  --team-b-head:#efeafe;
+  --member-bg:#ffffff;
+  --ladder-bg:#f7f9fd;
+  --ladder-border:#d2dceb;
+  --ladder-rail:#96a7bf;
+  --ladder-rung:#5d7290;
+  --node-bg:#ffffff;
+  --node-border:#b7c7de;
+  --node-done-bg:#e6f7ef;
+  --node-done-border:#25a56d;
+  --node-done-text:#127348;
+  --shadow:0 12px 32px rgba(21,32,51,.07);
+  --modal-bg:linear-gradient(180deg,#ffffff,#f5f8fd);
+  --modal-border:#c5d3e8;
+  --modal-card-bg:#f2f6fc;
+  --modal-row-bg:#f7f9fd;
+  --toast-bg:#1b2638;
+  --toast-text:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:var(--bg-grad);color:var(--text);font-family:Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif;min-height:100vh;transition:background .2s,color .2s}
+.wrap{max-width:1180px;margin:auto;padding:34px 22px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:26px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#7aaeff,#917aff);display:grid;place-items:center;color:#08101e;font-weight:1000;font-size:19px;box-shadow:0 8px 28px #719fff33}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:800}
+.brand h1{font-size:22px;letter-spacing:1.5px;margin:2px 0 0}
+.top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 10px #63d6a277}
+.theme-toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.theme-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-size:11px;font-weight:750;padding:6px 10px;border-radius:7px;cursor:pointer;transition:.15s}
+.theme-btn.active{background:var(--accent);color:#ffffff}
+body:not(.light) .theme-btn.active{color:#08111f}
+
+.layout{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.panel{background:var(--panel-grad);border:1px solid var(--line);border-radius:18px;padding:21px;box-shadow:var(--shadow)}
+.panel h2{font-size:15px;margin:0 0 17px;letter-spacing:.2px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-head h2{margin:0}
+.count{color:var(--muted);font-size:12px;font-weight:700}
+.field-label{display:block;font-size:12px;color:var(--muted);margin:0 0 8px}
+.input,select,textarea{width:100%;background:var(--input-bg);border:1px solid var(--input-border);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;outline:none}
+.input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #77a9ff22}
+select{cursor:pointer}
+.btn{border:1px solid var(--btn-border);background:var(--btn-bg);color:var(--text);padding:10px 13px;border-radius:10px;font-weight:750;font-size:12px;cursor:pointer;transition:.18s;white-space:nowrap}
+.btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--btn-hover-border);background:var(--btn-hover-bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:linear-gradient(135deg,#6f9ef7,#8982f8);border:0;color:#ffffff}
+body:not(.light) .btn.primary{background:linear-gradient(135deg,#77a9ff,#8f8bff);color:#08111f}
+.btn.primary:hover:not(:disabled){filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn.danger{color:#ff9292;border-color:#60363c;background:#24171b}
+.btn.small{padding:7px 9px;font-size:11px}
+.form-grid{display:grid;grid-template-columns:1fr 112px;gap:8px;margin-bottom:12px}
+.divider{height:1px;background:var(--line);margin:19px 0}
+.bulk{min-height:92px;resize:vertical;line-height:1.6}
+.hint{font-size:11px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+.tier-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 15px}
+.tier-box{background:var(--sub-bg);border:1px solid var(--line);border-radius:10px;padding:9px 7px;text-align:center}
+.tier-box b{display:block;font-size:16px}
+.tier-box span{font-size:10px;color:var(--muted)}
+.tier-box:nth-child(1) b{color:#4b8ef5}
+.tier-box:nth-child(2) b{color:#7c72f0}
+.tier-box:nth-child(3) b{color:#cc9435}
+.tier-box:nth-child(4) b{color:#2aa876}
+body:not(.light) .tier-box:nth-child(1) b{color:#83b6ff}
+body:not(.light) .tier-box:nth-child(2) b{color:#9f9aff}
+body:not(.light) .tier-box:nth-child(3) b{color:#e5bd78}
+body:not(.light) .tier-box:nth-child(4) b{color:#9dd9bd}
+
+.player-list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow:auto;padding-right:3px}
+.player{display:flex;align-items:center;gap:9px;background:var(--sub-bg);border:1px solid var(--sub-border);padding:9px 10px;border-radius:10px}
+.player-name{font-size:13px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tier-pill{font-size:10px;font-weight:800;padding:4px 7px;border-radius:6px;background:#e3eeff;color:#2e69c9}
+.tier-pill.t2{background:#ebe8ff;color:#5c4fd4}
+.tier-pill.t3{background:#fbf0dc;color:#a86f18}
+.tier-pill.t4{background:#e1f5ec;color:#1b7d53}
+body:not(.light) .tier-pill{background:#1d2c40;color:#8ebcff}
+body:not(.light) .tier-pill.t2{background:#28253e;color:#b0a8ff}
+body:not(.light) .tier-pill.t3{background:#392f20;color:#e9c47e}
+body:not(.light) .tier-pill.t4{background:#20382f;color:#9be0bd}
+.empty{border:1px dashed var(--btn-border);border-radius:12px;padding:25px 12px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+
+.right{display:flex;flex-direction:column;gap:18px}
+.hero{padding:23px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hero h2{font-size:17px;margin:0 0 6px}
+.hero p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.mode-row{display:flex;gap:8px;margin:18px 0 14px}
+.mode{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:11px;background:var(--sub-bg);cursor:pointer;transition:.16s}
+.mode:hover{border-color:var(--btn-hover-border)}
+.mode.active{border-color:var(--accent);background:var(--mode-active-bg);box-shadow:inset 0 0 0 1px #719eff33}
+.mode b{display:block;font-size:12px}
+.mode span{font-size:10px;color:var(--muted)}
+.action-row{display:flex;gap:8px;flex-wrap:wrap}
+.action-row .btn.primary{flex:1}
+.notice{font-size:11px;color:var(--muted);margin-top:10px;min-height:16px}
+
+.result-panel{min-height:240px}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.result-head h2{margin:0}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.team{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--sub-bg)}
+.team-title{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--team-a-head);border-bottom:1px solid var(--line)}
+.team-title strong{font-size:13px}
+.team-title span{font-size:10px;color:var(--muted)}
+.team-b .team-title{background:var(--team-b-head)}
+.members{padding:8px 11px;display:flex;flex-direction:column;gap:5px;min-height:90px}
+.member{display:flex;align-items:center;justify-content:space-between;padding:7px 8px;border-radius:8px;background:var(--member-bg);border:1px solid var(--sub-border);font-size:12px}
+.member.hidden{color:var(--muted)}
+.member .reveal{font-size:10px;color:var(--accent);cursor:pointer;border:0;background:none;font-weight:800}
+.result-empty{padding:38px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+
+.ladder-wrap{overflow:hidden}
+.ladder-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.ladder-top h2{margin:0}
+.ladder-top span{font-size:11px;color:var(--muted)}
+.ladder-scroll{width:100%;overflow-x:auto;border:1px solid var(--ladder-border);border-radius:12px;background:var(--ladder-bg)}
+.ladder{width:100%;min-width:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ladder-node{cursor:pointer;transition:opacity .15s}
+.ladder-node:hover rect{stroke:var(--accent)}
+.ladder-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:8px}
+.ladder-actions{display:flex;gap:8px;margin-top:12px}
+.ladder-actions .btn{flex:1}
 
 /* 큰 팝업 모달 스타일 */
-.result-modal-backdrop{position:fixed;inset:0;background:rgba(5,8,14,.78);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;animation:backdropIn .18s ease-out}.result-modal-backdrop.hidden{display:none}@keyframes backdropIn{from{opacity:0}to{opacity:1}}
-.result-modal{width:100%;max-width:780px;background:linear-gradient(180deg,#182230,#101722);border:1px solid #394d6b;border-radius:22px;padding:24px 26px;box-shadow:0 28px 80px rgba(0,0,0,.65);display:flex;flex-direction:column;gap:16px;animation:modalPop .22s cubic-bezier(.16,1,.3,1)}@keyframes modalPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.modal-title-wrap{display:flex;align-items:center;gap:10px}.modal-title-wrap h3{margin:0;font-size:19px;letter-spacing:.2px}
-.summary-badge{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--gold);background:#2a2315;border:1px solid #594722;padding:5px 11px;border-radius:999px}
-.modal-text-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-text-card{background:#0d141e;border:1px solid #29384e;border-radius:13px;padding:13px 15px;font-size:14px;line-height:1.6}.modal-text-card.a{border-color:#2e4b75}.modal-text-card.a b{color:#83b6ff}.modal-text-card.b{border-color:#44376e}.modal-text-card.b b{color:#b3a6ff}
-.modal-table-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal-team-box{border:1px solid #2b3a50;border-radius:15px;background:#0d141d;overflow:hidden}.modal-team-head{padding:12px 16px;font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;background:#172235;border-bottom:1px solid #2b3a50;color:#9bc4ff}.modal-team-box.b .modal-team-head{background:#211d35;color:#c4b8ff}.modal-list{padding:10px 12px;display:flex;flex-direction:column;gap:7px}.modal-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:9px;background:#141e2b;font-size:14px;font-weight:600}
+.result-modal-backdrop{position:fixed;inset:0;background:rgba(5,8,14,.74);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50;animation:backdropIn .18s ease-out}
+.result-modal-backdrop.hidden{display:none}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+.result-modal{width:100%;max-width:780px;max-height:88vh;overflow-y:auto;background:var(--modal-bg);border:1px solid var(--modal-border);border-radius:22px;padding:24px 26px;box-shadow:0 28px 80px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:16px;animation:modalPop .22s cubic-bezier(.16,1,.3,1)}
+@keyframes modalPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-title-wrap{display:flex;align-items:center;gap:10px}
+.modal-title-wrap h3{margin:0;font-size:19px;letter-spacing:.2px}
+.summary-badge{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--gold);background:rgba(244,198,106,.14);border:1px solid rgba(244,198,106,.4);padding:5px 11px;border-radius:999px}
+.modal-text-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-text-card{background:var(--modal-card-bg);border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-size:14px;line-height:1.6}
+.modal-text-card.a{border-color:#5b8be0}
+.modal-text-card.a b{color:#3572db}
+body:not(.light) .modal-text-card.a{border-color:#2e4b75}
+body:not(.light) .modal-text-card.a b{color:#83b6ff}
+.modal-text-card.b{border-color:#8472de}
+.modal-text-card.b b{color:#6852d6}
+body:not(.light) .modal-text-card.b{border-color:#44376e}
+body:not(.light) .modal-text-card.b b{color:#b3a6ff}
+.modal-table-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.modal-team-box{border:1px solid var(--line);border-radius:15px;background:var(--sub-bg);overflow:hidden}
+.modal-team-head{padding:12px 16px;font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;background:var(--team-a-head);border-bottom:1px solid var(--line);color:#2d67c7}
+body:not(.light) .modal-team-head{color:#9bc4ff}
+.modal-team-box.b .modal-team-head{background:var(--team-b-head);color:#654fd1}
+body:not(.light) .modal-team-box.b .modal-team-head{color:#c4b8ff}
+.modal-list{padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.modal-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:9px;background:var(--modal-row-bg);border:1px solid var(--sub-border);font-size:14px;font-weight:600}
 .modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
 
-.footer{text-align:center;color:#586577;font-size:10px;margin-top:24px;letter-spacing:.5px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e8f0ff;color:#101827;padding:10px 15px;border-radius:10px;font-size:12px;font-weight:800;transition:.2s;pointer-events:none;box-shadow:0 10px 30px #0006;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:var(--muted);font-size:10px;margin-top:24px;letter-spacing:.5px;opacity:.8}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--toast-bg);color:var(--toast-text);padding:10px 15px;border-radius:10px;font-size:12px;font-weight:800;transition:.2s;pointer-events:none;box-shadow:0 10px 30px #0004;z-index:60}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.player-list{max-height:260px}.wrap{padding:22px 14px 40px}}
 @media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.teams,.modal-text-grid,.modal-table-grid{grid-template-columns:1fr}.mode-row{flex-direction:column}.form-grid{grid-template-columns:1fr 105px}.panel{padding:16px}.hero{padding:18px}.result-modal{padding:18px;border-radius:18px}.modal-title-wrap h3{font-size:16px}}
 </style>
@@ -33,12 +239,18 @@
 <div class="wrap">
   <header class="top">
     <div class="brand"><div class="logo">TR</div><div><div class="eyebrow">TEAM MANAGEMENT SYSTEM · V2.0</div><h1>TEAM RANDOM</h1></div></div>
-    <div class="status"><i class="dot"></i> LOCAL MODE · 자동 저장</div>
+    <div class="top-right">
+      <div class="theme-toggle" role="group" aria-label="화면 테마 선택">
+        <button type="button" class="theme-btn active" id="darkThemeBtn">다크 모드</button>
+        <button type="button" class="theme-btn" id="lightThemeBtn">일반 모드</button>
+      </div>
+      <div class="status"><i class="dot"></i> LOCAL MODE · 자동 저장</div>
+    </div>
   </header>
 
   <main class="layout">
     <aside class="panel">
-      <div class="section-head"><h2>참가자 관리</h2><span class="count" id="playerCount">0 / 8명</span></div>
+      <div class="section-head"><h2>참가자 관리</h2><span class="count" id="playerCount">0명 등록됨</span></div>
       <label class="field-label" for="playerName">개별 등록</label>
       <div class="form-grid">
         <input class="input" id="playerName" maxlength="20" placeholder="참가자 이름">
@@ -47,9 +259,9 @@
       <button class="btn primary" style="width:100%" id="addBtn">+ 참가자 등록</button>
       <div class="divider"></div>
       <label class="field-label" for="bulkInput">일괄 등록</label>
-      <textarea class="input bulk" id="bulkInput" placeholder="한 줄에 한 명씩 입력&#10;철수 1티어&#10;영희 2티어&#10;민수, 3"></textarea>
+      <textarea class="input bulk" id="bulkInput" placeholder="줄바꿈 없이 한 줄로 이어서 입력할 수 있습니다.&#10;예: 철수 1 영희 1 동철 2 민수 3"></textarea>
       <button class="btn" id="bulkBtn" style="width:100%;margin-top:8px">일괄 등록하기</button>
-      <p class="hint">이름과 티어를 함께 입력해. 예: 철수 1티어 / 2티어 영희 / 민수, 3<br>티어를 생략하면 1티어로 등록돼.</p>
+      <p class="hint">인원 제한 없이 원하는 만큼 등록할 수 있습니다.<br>예: <b>철수 1 영희 1 동철 2 민수 3</b> (기존 한 줄씩 입력도 지원합니다.<br>티어를 생략하면 1티어로 등록됩니다.)</p>
       <div class="tier-summary" id="tierSummary"></div>
       <div class="section-head"><h2>현재 명단</h2><button class="btn small ghost" id="clearBtn">전체 초기화</button></div>
       <div class="player-list" id="playerList"></div>
@@ -57,27 +269,29 @@
 
     <section class="right">
       <section class="panel hero">
-        <div class="hero-top"><div><h2>팀 추첨 설정</h2><p>추첨 방식을 선택하고 팀을 구성해. 결과는 이 브라우저에 저장돼.</p></div><span class="tier-pill">DARK EDITION 2.0</span></div>
+        <div class="hero-top"><div><h2>팀 추첨 설정</h2><p>추첨 방식을 선택하고 팀을 구성하세요. 결과는 이 브라우저에 자동 저장됩니다.</p></div><span class="tier-pill" id="themeBadge">DARK EDITION 2.0</span></div>
         <div class="mode-row">
           <div class="mode active" data-mode="balanced"><b>티어 밸런스 추첨</b><span>티어 점수·분포 자동 균형</span></div>
-          <div class="mode" data-mode="random"><b>8명 무작위 추첨</b><span>티어 구분 없이 랜덤</span></div>
+          <div class="mode" data-mode="random"><b>무작위 추첨</b><span>티어 구분 없이 랜덤 배정</span></div>
         </div>
         <div class="action-row">
           <button class="btn primary" id="drawBtn">팀 추첨 시작</button>
           <button class="btn" id="resetResultBtn">결과 지우기</button>
         </div>
-        <div class="notice" id="drawNotice">밸런스 추첨은 총 8명의 참가자가 필요해. (티어 인원이 달라도 자동 균형 배분)</div>
+        <div class="notice" id="drawNotice">최소 2명 이상 등록하면 인원 제한 없이 두 팀으로 균형 배분합니다.</div>
       </section>
 
       <section class="panel result-panel">
         <div class="result-head"><h2>추첨 결과</h2><button class="btn small" id="revealAllBtn" disabled>전체 공개</button></div>
-        <div id="results"><div class="result-empty">아직 추첨 결과가 없어.<br>참가자를 등록하고 팀 추첨을 시작해.</div></div>
+        <div id="results"><div class="result-empty">아직 추첨 결과가 없습니다.<br>참가자를 등록하고 팀 추첨을 시작해 주세요.</div></div>
       </section>
 
       <section class="panel ladder-wrap">
-        <div class="ladder-top"><h2>사다리 타기</h2><span id="ladderStatus">추첨 후 실행 가능</span></div>
-        <svg class="ladder" id="ladderSvg" viewBox="0 0 760 365" role="img" aria-label="사다리 타기 애니메이션"></svg>
-        <div class="ladder-caption"><span>START (이름 클릭 시 개별 확인)</span><span>경로를 따라 팀 결과를 확인해</span><span>FINISH</span></div>
+        <div class="ladder-top"><h2>사다리 타기</h2><span id="ladderStatus">추첨 후 실행 가능합니다</span></div>
+        <div class="ladder-scroll" id="ladderScroll">
+          <svg class="ladder" id="ladderSvg" viewBox="0 0 760 365" role="img" aria-label="사다리 타기 애니메이션"></svg>
+        </div>
+        <div class="ladder-caption"><span>START (이름 클릭 시 개별 확인)</span><span>경로를 따라 팀 결과를 확인하세요</span><span>FINISH</span></div>
         <div class="ladder-actions"><button class="btn" id="viewAllSummaryBtn" disabled>전체 결과 보기</button><button class="btn" id="nextPlayerBtn" disabled>다음 결과 공개</button></div>
       </section>
     </section>
@@ -94,8 +308,8 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const STORE = 'teamRandomLocal_v1';
-  let players = [], mode = 'balanced', result = null, revealed = Array(8).fill(false), ladderRunning = false, ladderPaths = [], ladderData = null;
+  const STORE = 'teamRandomLocal_v2';
+  let players = [], mode = 'balanced', theme = 'dark', result = null, revealed = [], ladderRunning = false, ladderPaths = [], ladderData = null;
   let activeRaf = null;
 
   const tierClass = n => ['','', 't2','t3','t4'][n] || '';
@@ -103,11 +317,25 @@
   const save = () => {
     try {
       const revealCount = revealed.filter(Boolean).length;
-      localStorage.setItem(STORE, JSON.stringify({players, mode, result, revealed, revealCount}));
+      localStorage.setItem(STORE, JSON.stringify({players, mode, theme, result, revealed, revealCount}));
     } catch(e) {}
   };
-  const toast = msg => { $('toast').textContent=msg; $('toast').classList.add('show'); setTimeout(()=>$('toast').classList.remove('show'),1900); };
+  const toast = msg => { $('toast').textContent=msg; $('toast').classList.add('show'); setTimeout(()=>$('toast').classList.remove('show'),2000); };
   const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function applyTheme(nextTheme, doSave = true){
+    theme = nextTheme === 'light' ? 'light' : 'dark';
+    document.body.classList.toggle('light', theme === 'light');
+    $('darkThemeBtn').classList.toggle('active', theme === 'dark');
+    $('lightThemeBtn').classList.toggle('active', theme === 'light');
+    $('themeBadge').textContent = theme === 'light' ? 'LIGHT EDITION 2.0' : 'DARK EDITION 2.0';
+    if(result && ladderData) renderLadderScene();
+    else drawLadderBase();
+    if(doSave) save();
+  }
+
+  $('darkThemeBtn').onclick = () => applyTheme('dark');
+  $('lightThemeBtn').onclick = () => applyTheme('light');
 
   function hideResultModal(){
     const backdrop = $('resultModalBackdrop');
@@ -135,7 +363,7 @@
       <div class="modal-head">
         <div class="modal-title-wrap">
           <span class="summary-badge">TEAM RESULT</span>
-          <h3 id="modalHeading">전체 팀 배정 결과</h3>
+          <h3 id="modalHeading">전체 팀 배정 결과 (${result.all.length}명)</h3>
         </div>
         <button class="btn small" id="closeModalTopBtn" type="button">닫기</button>
       </div>
@@ -173,10 +401,10 @@
   });
 
   function renderPlayers(){
-    $('playerCount').textContent=`${players.length} / 8명`;
+    $('playerCount').textContent=`${players.length}명 등록됨`;
     const counts=[1,2,3,4].map(t=>players.filter(p=>p.tier===t).length);
     $('tierSummary').innerHTML=counts.map((n,i)=>`<div class="tier-box"><b>${n}</b><span>${i+1}티어</span></div>`).join('');
-    $('playerList').innerHTML=players.length?players.map((p,i)=>`<div class="player"><span class="player-name">${esc(p.name)}</span><span class="tier-pill ${tierClass(p.tier)}">${p.tier}티어</span><button class="btn small ghost" data-remove="${i}" aria-label="삭제">삭제</button></div>`).join(''):'<div class="empty">등록된 참가자가 없어.<br>위에서 참가자를 추가해.</div>';
+    $('playerList').innerHTML=players.length?players.map((p,i)=>`<div class="player"><span class="player-name">${esc(p.name)}</span><span class="tier-pill ${tierClass(p.tier)}">${p.tier}티어</span><button class="btn small ghost" data-remove="${i}" aria-label="삭제">삭제</button></div>`).join(''):'<div class="empty">등록된 참가자가 없습니다.<br>위에서 참가자를 추가해 주세요.</div>';
     $('playerList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
       players.splice(+b.dataset.remove,1);
       clearResult(false);
@@ -188,16 +416,22 @@
   }
 
   function updateNotice(){
+    const n = players.length;
+    const sizeA = Math.ceil(n / 2);
+    const sizeB = Math.floor(n / 2);
+    const splitInfo = n >= 2
+      ? (sizeA === sizeB ? `TEAM A ${sizeA}명 / TEAM B ${sizeB}명` : `홀수 인원이므로 TEAM A ${sizeA}명 / TEAM B ${sizeB}명`)
+      : '최소 2명 필요';
+
     $('drawNotice').textContent = mode==='balanced'
-      ? `밸런스 추첨은 총 8명이 필요해. (현재 ${players.length}명 · 티어별 인원이 달라도 자동 균형 배분)`
-      : `무작위 추첨은 참가자 ${players.length}명 중 8명을 뽑아.`;
+      ? `인원 제한 없이 밸런스 추첨이 가능합니다. (현재 ${n}명 · ${splitInfo})`
+      : `인원 제한 없이 무작위로 두 팀을 구성합니다. (현재 ${n}명 · ${splitInfo})`;
   }
 
   function addPlayer(name,tier){
     name=name.trim(); tier=Number(tier);
-    if(!name){toast('이름을 입력해.');return false;}
-    if(players.length>=8){toast('참가자는 최대 8명이야.');return false;}
-    if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('같은 이름이 이미 있어.');return false;}
+    if(!name){toast('이름을 입력해 주세요.');return false;}
+    if(players.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('같은 이름이 이미 등록되어 있습니다.');return false;}
     players.push({name,tier});
     return true;
   }
@@ -207,36 +441,68 @@
       $('playerName').value='';
       save();
       renderPlayers();
-      toast('참가자를 등록했어.');
+      toast('참가자를 등록했습니다.');
     }
   };
   $('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addBtn').click();});
 
-  $('bulkBtn').onclick=()=>{
-    const lines=$('bulkInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-    let added=0, skipped=0;
+  // 일괄 등록 파서: 한 줄에 이어서 쓰기("철수 1 영희 1 동철 2")와 줄바꿈/쉼표 구분 모두 지원
+  function parseBulkEntries(raw){
+    const entries = [];
+    const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+
     for(const line of lines){
-      let name=line,tier=1,m;
-      if((m=line.match(/^(\d)\s*티어\s*[:：, -]?\s*(.+)$/i))){tier=+m[1];name=m[2];}
-      else if((m=line.match(/^(.+?)\s*[,|]\s*(?:티어\s*)?([1-4])(?:티어)?$/i))){name=m[1];tier=+m[2];}
-      else if((m=line.match(/^(.+?)\s+([1-4])\s*티어$/i))){name=m[1];tier=+m[2];}
-      if(tier<1||tier>4||!addPlayer(name,tier)){skipped++;continue;}
+      const inlinePairRegex = /([^\s,|:：]+)\s*(?:[,|:：]\s*)?(?:티어\s*)?([1-4])(?:\s*티어)?(?=\s|$|,|\|)/g;
+      const matches = [...line.matchAll(inlinePairRegex)];
+
+      if(matches.length >= 2){
+        for(const m of matches){
+          entries.push({name: m[1].trim(), tier: Number(m[2])});
+        }
+        continue;
+      }
+
+      let m;
+      if((m = line.match(/^([1-4])\s*티어\s*[:：, -]?\s*(.+)$/i))){
+        entries.push({name: m[2].trim(), tier: Number(m[1])});
+      } else if((m = line.match(/^(.+?)\s*[,|]\s*(?:티어\s*)?([1-4])(?:티어)?$/i))){
+        entries.push({name: m[1].trim(), tier: Number(m[2])});
+      } else if((m = line.match(/^(.+?)\s+(?:티어\s*)?([1-4])(?:\s*티어)?$/i))){
+        entries.push({name: m[1].trim(), tier: Number(m[2])});
+      } else {
+        const tokens = line.split(/\s+/).filter(Boolean);
+        for(const tok of tokens){
+          entries.push({name: tok, tier: 1});
+        }
+      }
+    }
+    return entries;
+  }
+
+  $('bulkBtn').onclick=()=>{
+    const parsed = parseBulkEntries($('bulkInput').value);
+    let added = 0, skipped = 0;
+    for(const item of parsed){
+      if(item.tier < 1 || item.tier > 4 || !addPlayer(item.name, item.tier)){
+        skipped++;
+        continue;
+      }
       added++;
     }
     $('bulkInput').value='';
     save();
     renderPlayers();
-    toast(`${added}명 등록 / ${skipped}명 제외`);
+    toast(`${added}명 등록 / ${skipped}명 제외되었습니다.`);
   };
 
   $('clearBtn').onclick=()=>{
     if(!players.length&&!result)return;
-    if(confirm('참가자와 추첨 결과를 모두 초기화할까?')){
+    if(confirm('참가자와 추첨 결과를 모두 초기화하시겠습니까?')){
       players=[];
       clearResult(false);
       save();
       renderPlayers();
-      toast('전체 초기화 완료.');
+      toast('전체 초기화가 완료되었습니다.');
     }
   };
 
@@ -259,109 +525,162 @@
     stopAnimation();
     hideResultModal();
     result=null;
-    revealed=Array(8).fill(false);
+    revealed=Array(players.length).fill(false);
     ladderPaths=[];
     ladderData=null;
-    $('results').innerHTML='<div class="result-empty">아직 추첨 결과가 없어.<br>참가자를 등록하고 팀 추첨을 시작해.</div>';
+    $('results').innerHTML='<div class="result-empty">아직 추첨 결과가 없습니다.<br>참가자를 등록하고 팀 추첨을 시작해 주세요.</div>';
     $('revealAllBtn').disabled=true;
     $('viewAllSummaryBtn').disabled=true;
     $('nextPlayerBtn').disabled=true;
-    $('ladderStatus').textContent='추첨 후 실행 가능';
+    $('ladderStatus').textContent='추첨 후 실행 가능합니다';
     drawLadderBase();
     if(doSave)save();
   }
 
-  $('resetResultBtn').onclick=()=>{clearResult();toast('추첨 결과를 지웠어.');};
+  $('resetResultBtn').onclick=()=>{clearResult();toast('추첨 결과를 지웠습니다.');};
 
-  // 4. 티어 밸런스 추첨 알고리즘: 모든 8C4(70가지) 조합 평가 후 최적 후보군에서 무작위 선택
-  function balanceSplit(pool){
-    const candidates = [];
-    let bestScore = Infinity;
+  // 인원 수(N명)에 관계없이 동작하는 범용 티어 밸런스 알고리즘
+  // - 14명 이하: 모든 조합(nCk)을 전수 탐색하여 최적 후보군 중 무작위 선택
+  // - 15명 이상: 티어별 스네이크 드래프트 + 2-opt 스왑 로컬 최적화(다중 시드)로 최고 균형 도출
+  function evaluateSplit(pA, pB){
     const power = t => 5 - t;
+    const avgA = pA.reduce((acc, p) => acc + power(p.tier), 0) / pA.length;
+    const avgB = pB.reduce((acc, p) => acc + power(p.tier), 0) / pB.length;
+    const avgDiff = Math.abs(avgA - avgB);
 
-    function backtrack(idx, teamA){
-      if(teamA.length === 4){
-        const inA = new Set(teamA);
-        const teamB = [];
-        for(let i=0;i<8;i++){
-          if(!inA.has(i)) teamB.push(i);
-        }
-
-        const pA = teamA.map(i => pool[i]);
-        const pB = teamB.map(i => pool[i]);
-
-        const sumA = pA.reduce((acc, p) => acc + power(p.tier), 0);
-        const sumB = pB.reduce((acc, p) => acc + power(p.tier), 0);
-        const sumDiff = Math.abs(sumA - sumB);
-
-        let tierDistDiff = 0;
-        for(let t=1;t<=4;t++){
-          const cA = pA.filter(p => p.tier === t).length;
-          const cB = pB.filter(p => p.tier === t).length;
-          tierDistDiff += Math.abs(cA - cB);
-        }
-
-        const topA = pA.filter(p => p.tier <= 2).length;
-        const topB = pB.filter(p => p.tier <= 2).length;
-        const topDiff = Math.abs(topA - topB);
-
-        const t1A = pA.filter(p => p.tier === 1).length;
-        const t1B = pB.filter(p => p.tier === 1).length;
-        const t1Diff = Math.abs(t1A - t1B);
-
-        const penalty = (sumDiff * 100) + (t1Diff * 25) + (topDiff * 15) + (tierDistDiff * 10);
-
-        if(penalty < bestScore){
-          bestScore = penalty;
-          candidates.length = 0;
-          candidates.push({teamA: pA, teamB: pB, penalty});
-        } else if(penalty === bestScore){
-          candidates.push({teamA: pA, teamB: pB, penalty});
-        }
-        return;
-      }
-      if(8 - idx < 4 - teamA.length) return;
-
-      teamA.push(idx);
-      backtrack(idx + 1, teamA);
-      teamA.pop();
-      backtrack(idx + 1, teamA);
+    let tierDistDiff = 0;
+    for(let t=1; t<=4; t++){
+      const cA = pA.filter(p => p.tier === t).length;
+      const cB = pB.filter(p => p.tier === t).length;
+      tierDistDiff += Math.abs(cA - cB);
     }
 
-    backtrack(0, []);
-    const picked = candidates[Math.floor(Math.random() * candidates.length)];
-    const swapSides = Math.random() < 0.5;
-    const finalA = shuffle(swapSides ? picked.teamB : picked.teamA);
-    const finalB = shuffle(swapSides ? picked.teamA : picked.teamB);
-    return [finalA, finalB];
+    const topA = pA.filter(p => p.tier <= 2).length;
+    const topB = pB.filter(p => p.tier <= 2).length;
+    const topDiff = Math.abs(topA - topB);
+
+    const t1A = pA.filter(p => p.tier === 1).length;
+    const t1B = pB.filter(p => p.tier === 1).length;
+    const t1Diff = Math.abs(t1A - t1B);
+
+    return (avgDiff * 400) + (t1Diff * 25) + (topDiff * 15) + (tierDistDiff * 10);
+  }
+
+  function balanceSplit(pool){
+    const n = pool.length;
+    const sizeA = Math.ceil(n / 2);
+    const sizeB = n - sizeA;
+
+    if(n <= 14){
+      const candidates = [];
+      let bestScore = Infinity;
+
+      function backtrack(idx, teamA){
+        if(teamA.length === sizeA){
+          const inA = new Set(teamA);
+          const teamB = [];
+          for(let i=0; i<n; i++){
+            if(!inA.has(i)) teamB.push(i);
+          }
+
+          const pA = teamA.map(i => pool[i]);
+          const pB = teamB.map(i => pool[i]);
+          const penalty = evaluateSplit(pA, pB);
+
+          if(penalty < bestScore - 1e-6){
+            bestScore = penalty;
+            candidates.length = 0;
+            candidates.push({teamA: pA, teamB: pB});
+          } else if(Math.abs(penalty - bestScore) <= 1e-6){
+            candidates.push({teamA: pA, teamB: pB});
+          }
+          return;
+        }
+        if(n - idx < sizeA - teamA.length) return;
+
+        teamA.push(idx);
+        backtrack(idx + 1, teamA);
+        teamA.pop();
+        backtrack(idx + 1, teamA);
+      }
+
+      backtrack(0, []);
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      if(sizeA === sizeB && Math.random() < 0.5){
+        return [shuffle(picked.teamB), shuffle(picked.teamA)];
+      }
+      return [shuffle(picked.teamA), shuffle(picked.teamB)];
+    }
+
+    // 15명 이상 대규모 인원용 최적화 (다중 시드 + 2-opt 스왑)
+    let bestA = [], bestB = [], bestScore = Infinity;
+    for(let trial=0; trial<40; trial++){
+      const sorted = shuffle(pool).sort((a, b) => a.tier - b.tier);
+      const tA = [], tB = [];
+      sorted.forEach((p, idx) => {
+        const round = Math.floor(idx / 2);
+        const goA = (round % 2 === 0) ? (idx % 2 === 0) : (idx % 2 === 1);
+        if(goA && tA.length < sizeA) tA.push(p);
+        else if(tB.length < sizeB) tB.push(p);
+        else tA.push(p);
+      });
+
+      let curScore = evaluateSplit(tA, tB);
+      let improved = true;
+      while(improved){
+        improved = false;
+        for(let i=0; i<tA.length; i++){
+          for(let j=0; j<tB.length; j++){
+            [tA[i], tB[j]] = [tB[j], tA[i]];
+            const nextScore = evaluateSplit(tA, tB);
+            if(nextScore < curScore - 1e-6){
+              curScore = nextScore;
+              improved = true;
+            } else {
+              [tA[i], tB[j]] = [tB[j], tA[i]];
+            }
+          }
+        }
+      }
+
+      if(curScore < bestScore){
+        bestScore = curScore;
+        bestA = [...tA];
+        bestB = [...tB];
+      }
+    }
+
+    if(sizeA === sizeB && Math.random() < 0.5){
+      return [shuffle(bestB), shuffle(bestA)];
+    }
+    return [shuffle(bestA), shuffle(bestB)];
   }
 
   function drawTeams(){
     stopAnimation();
     hideResultModal();
-    if(players.length !== 8){
-      toast(mode === 'balanced'
-        ? '티어 밸런스 추첨은 총 8명의 참가자가 필요해.'
-        : '무작위 추첨은 참가자 8명이 필요해.');
+    if(players.length < 2){
+      toast('팀 추첨을 하려면 최소 2명 이상의 참가자가 필요합니다.');
       return;
     }
 
     const orderedAll = [...players];
+    const sizeA = Math.ceil(orderedAll.length / 2);
     let teams;
 
     if(mode === 'balanced'){
       teams = balanceSplit(orderedAll);
     } else {
       const mix = shuffle(orderedAll);
-      teams = [mix.slice(0, 4), mix.slice(4, 8)];
+      teams = [mix.slice(0, sizeA), mix.slice(sizeA)];
     }
 
     result = { teams, mode, all: orderedAll };
-    revealed = Array(8).fill(false);
+    revealed = Array(orderedAll.length).fill(false);
     renderResults();
     makeLadder();
     save();
-    toast('팀 추첨 완료! 이름을 누르거나 전체 결과 보기를 눌러봐.');
+    toast('팀 추첨이 완료되었습니다. 이름을 누르거나 전체 결과 보기를 선택해 주세요.');
   }
 
   $('drawBtn').onclick=drawTeams;
@@ -386,17 +705,16 @@
   }
 
   $('revealAllBtn').onclick=()=>{
-    revealed = Array(8).fill(true);
+    revealed = Array(result.all.length).fill(true);
     renderResults();
     renderLadderScene();
     save();
   };
 
-  // '전체 결과 보기' 버튼: 큰 팝업 모달로 TEAM A / TEAM B 좌우 표와 안내 글 띄우기
   $('viewAllSummaryBtn').onclick=()=>{
     if(!result) return;
     stopAnimation();
-    revealed = Array(8).fill(true);
+    revealed = Array(result.all.length).fill(true);
     renderResults();
     renderLadderScene();
     showResultModal();
@@ -414,23 +732,41 @@
     await runSingleLadder(nextIdx);
   };
 
-  function buildRungsForResult(res){
-    const xs = Array.from({length:8}, (_, i) => 62 + i * 90.85);
-    const rows = Array.from({length:10}, (_, i) => 72 + i * 24.5);
+  // 참가자 수(N명)에 맞게 사다리 가로 폭과 가로줄 개수를 유동적으로 계산
+  function getLadderMetrics(count){
+    const n = Math.max(2, count);
+    const minSpacing = 90;
+    const sidePad = 56;
+    const svgWidth = Math.max(760, sidePad * 2 + (n - 1) * minSpacing);
+    const step = (svgWidth - sidePad * 2) / (n - 1);
+    const xs = Array.from({length: n}, (_, i) => sidePad + i * step);
+    const rowCount = Math.max(10, Math.min(24, n + 3));
+    const topY = 72;
+    const bottomY = 302;
+    const rowStep = (bottomY - topY) / Math.max(1, rowCount - 1);
+    const rows = Array.from({length: rowCount}, (_, i) => topY + i * rowStep);
+    return {n, xs, rows, svgWidth};
+  }
 
-    const teamASlots = shuffle([0, 1, 2, 3]);
-    const teamBSlots = shuffle([4, 5, 6, 7]);
+  function buildRungsForResult(res){
+    const n = res.all.length;
+    const {xs, rows, svgWidth} = getLadderMetrics(n);
+    const sizeA = res.teams[0].length;
+
+    const teamASlots = shuffle(Array.from({length: sizeA}, (_, i) => i));
+    const teamBSlots = shuffle(Array.from({length: n - sizeA}, (_, i) => sizeA + i));
     const targetColOfStart = res.all.map(p => {
       const isA = res.teams[0].some(x => x.name === p.name);
       return isA ? teamASlots.pop() : teamBSlots.pop();
     });
 
-    let cur = [0, 1, 2, 3, 4, 5, 6, 7];
+    let cur = Array.from({length: n}, (_, i) => i);
     const rowSwaps = Array.from({length: rows.length}, () => []);
+    const randomRows = Math.min(3, Math.floor(rows.length * 0.3));
 
-    for(let r=0; r<3; r++){
+    for(let r=0; r<randomRows; r++){
       let c = 0;
-      while(c < 7){
+      while(c < n - 1){
         if(Math.random() < 0.42){
           rowSwaps[r].push(c);
           [cur[c], cur[c+1]] = [cur[c+1], cur[c]];
@@ -441,9 +777,9 @@
       }
     }
 
-    for(let r=3; r<rows.length; r++){
+    for(let r=randomRows; r<rows.length; r++){
       let c = 0;
-      while(c < 7){
+      while(c < n - 1){
         const leftGoal = targetColOfStart[cur[c]];
         const rightGoal = targetColOfStart[cur[c+1]];
         if(leftGoal > rightGoal){
@@ -461,7 +797,7 @@
       cols.forEach(col => rungs.push({row: r, col}));
     });
 
-    return {xs, rows, rungs};
+    return {n, xs, rows, rungs, svgWidth, sizeA};
   }
 
   function tracePath(start, ladder){
@@ -491,18 +827,49 @@
     return {text: [...name].slice(0, 6).join('') + '…', fontSize: 9};
   }
 
-  function renderTopNodes(names, clickable){
-    const xs = Array.from({length:8}, (_, i) => 62 + i * 90.85);
+  function getSvgPalette(){
+    const isLight = theme === 'light';
+    return {
+      rail: isLight ? '#96a7bf' : '#43536a',
+      rung: isLight ? '#5d7290' : '#91a5c0',
+      nodeBg: isLight ? '#ffffff' : '#131c29',
+      nodeBorder: isLight ? '#b7c7de' : '#3c506b',
+      nodeText: isLight ? '#152033' : '#eef3fa',
+      doneBg: isLight ? '#e6f7ef' : '#142622',
+      doneBorder: isLight ? '#25a56d' : '#63d6a2',
+      doneText: isLight ? '#127348' : '#8be8be',
+      qText: isLight ? '#5c6c82' : '#9aabc0',
+      teamABg: isLight ? '#e8f0fe' : '#15253d',
+      teamABorder: isLight ? '#9cbcf0' : '#35598a',
+      teamAText: isLight ? '#2b66c4' : '#83b6ff',
+      teamBBg: isLight ? '#efeafe' : '#241d3d',
+      teamBBorder: isLight ? '#b8a8f0' : '#4b3c7a',
+      teamBText: isLight ? '#6149cc' : '#b3a6ff'
+    };
+  }
+
+  function configureSvgViewport(svgWidth){
+    const svg = $('ladderSvg');
+    svg.setAttribute('viewBox', `0 0 ${svgWidth} 365`);
+    if(svgWidth > 760){
+      svg.style.width = `${svgWidth}px`;
+    } else {
+      svg.style.width = '100%';
+    }
+  }
+
+  function renderTopNodes(names, xs, clickable){
+    const pal = getSvgPalette();
     let s = '';
     xs.forEach((x, i) => {
       const rawName = names[i] ? names[i] : `${i+1}번`;
       const {text, fontSize} = fitLabel(rawName);
       const isDone = result && revealed[i];
-      const stroke = isDone ? '#63d6a2' : (clickable ? '#3c506b' : '#263244');
-      const fill = isDone ? '#142622' : '#131c29';
-      const textColor = isDone ? '#8be8be' : '#eef3fa';
+      const stroke = isDone ? pal.doneBorder : (clickable ? pal.nodeBorder : pal.rail);
+      const fill = isDone ? pal.doneBg : pal.nodeBg;
+      const textColor = isDone ? pal.doneText : pal.nodeText;
       s += `<g class="${clickable ? 'ladder-node' : ''}" data-node="${i}" role="button" tabindex="0" aria-label="${esc(rawName)} 사다리 확인">
-        <rect x="${x - 41}" y="8" width="82" height="32" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+        <rect x="${x - 39}" y="8" width="78" height="32" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
         <text x="${x}" y="28" fill="${textColor}" font-size="${fontSize}" font-weight="700" text-anchor="middle">${esc(text)}</text>
       </g>`;
     });
@@ -511,12 +878,15 @@
 
   function drawLadderBase(){
     const svg = $('ladderSvg');
-    const xs = Array.from({length:8}, (_, i) => 62 + i * 90.85);
+    const pal = getSvgPalette();
+    const count = Math.max(2, players.length || 8);
+    const {xs, svgWidth} = getLadderMetrics(count);
+    configureSvgViewport(svgWidth);
     const names = players.map(p => p.name);
-    let s = renderTopNodes(names, false);
+    let s = renderTopNodes(names, xs, false);
     xs.forEach((x) => {
-      s += `<line x1="${x}" y1="50" x2="${x}" y2="325" stroke="#43536a" stroke-width="3" stroke-linecap="round"/>`;
-      s += `<text x="${x}" y="348" fill="#9aabc0" font-size="11" font-weight="700" text-anchor="middle">?</text>`;
+      s += `<line x1="${x}" y1="50" x2="${x}" y2="325" stroke="${pal.rail}" stroke-width="3" stroke-linecap="round"/>`;
+      s += `<text x="${x}" y="348" fill="${pal.qText}" font-size="11" font-weight="700" text-anchor="middle">?</text>`;
     });
     svg.innerHTML = s;
   }
@@ -540,28 +910,30 @@
 
   function renderLadderScene(keepHighlightIdx = -1){
     if(!result || !ladderData) return;
-    const {xs, rows, rungs} = ladderData;
+    const pal = getSvgPalette();
+    const {xs, rows, rungs, svgWidth, sizeA} = ladderData;
+    configureSvgViewport(svgWidth);
     const names = result.all.map(p => p.name);
-    let s = renderTopNodes(names, true);
+    let s = renderTopNodes(names, xs, true);
 
     xs.forEach(x => {
-      s += `<line x1="${x}" y1="50" x2="${x}" y2="325" stroke="#43536a" stroke-width="3" stroke-linecap="round"/>`;
+      s += `<line x1="${x}" y1="50" x2="${x}" y2="325" stroke="${pal.rail}" stroke-width="3" stroke-linecap="round"/>`;
     });
     rungs.forEach(r => {
-      s += `<line x1="${xs[r.col]}" y1="${rows[r.row]}" x2="${xs[r.col+1]}" y2="${rows[r.row]}" stroke="#91a5c0" stroke-width="3" stroke-linecap="round"/>`;
+      s += `<line x1="${xs[r.col]}" y1="${rows[r.row]}" x2="${xs[r.col+1]}" y2="${rows[r.row]}" stroke="${pal.rung}" stroke-width="3" stroke-linecap="round"/>`;
     });
 
     xs.forEach((x, col) => {
-      const isA = col < 4;
-      s += `<rect x="${x - 36}" y="333" width="72" height="22" rx="6" fill="${isA ? '#15253d' : '#241d3d'}" stroke="${isA ? '#35598a' : '#4b3c7a'}" stroke-width="1"/>`;
-      s += `<text x="${x}" y="348" fill="${isA ? '#83b6ff' : '#b3a6ff'}" font-size="10.5" font-weight="800" text-anchor="middle">TEAM ${isA ? 'A' : 'B'}</text>`;
+      const isA = col < sizeA;
+      s += `<rect x="${x - 35}" y="333" width="70" height="22" rx="6" fill="${isA ? pal.teamABg : pal.teamBBg}" stroke="${isA ? pal.teamABorder : pal.teamBBorder}" stroke-width="1"/>`;
+      s += `<text x="${x}" y="348" fill="${isA ? pal.teamAText : pal.teamBText}" font-size="10.5" font-weight="800" text-anchor="middle">TEAM ${isA ? 'A' : 'B'}</text>`;
     });
 
     ladderPaths.forEach((lp, idx) => {
       if(revealed[idx] && idx !== keepHighlightIdx){
-        const isA = lp.end < 4;
+        const isA = lp.end < sizeA;
         const pStr = lp.pts.map(p => `${p.x},${p.y}`).join(' ');
-        s += `<polyline points="${pStr}" fill="none" stroke="${isA ? '#77a9ff' : '#9b8cff'}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>`;
+        s += `<polyline points="${pStr}" fill="none" stroke="${isA ? '#3b76e8' : '#7a63e8'}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.32"/>`;
       }
     });
 
@@ -578,7 +950,7 @@
     renderLadderScene();
     $('viewAllSummaryBtn').disabled = false;
     $('nextPlayerBtn').disabled = revealed.every(Boolean);
-    $('ladderStatus').textContent = '상단 이름을 누르거나 전체 결과 보기를 눌러봐';
+    $('ladderStatus').textContent = '상단 이름을 누르거나 전체 결과 보기를 선택해 주세요';
   }
 
   function animatePathSmooth(index, durationMs = 1550){
@@ -591,6 +963,14 @@
 
       const ns = 'http://www.w3.org/2000/svg';
       const pts = ladderPaths[index].pts;
+      const strokeGold = theme === 'light' ? '#e59400' : '#f4c66a';
+
+      // 인원이 많아 가로 스크롤이 생겼을 경우 해당 참가자 위치로 부드럽게 스크롤 이동
+      const scrollBox = $('ladderScroll');
+      if(scrollBox && scrollBox.scrollWidth > scrollBox.clientWidth){
+        const targetScrollLeft = Math.max(0, pts[0].x - scrollBox.clientWidth / 2);
+        scrollBox.scrollTo({left: targetScrollLeft, behavior: 'smooth'});
+      }
 
       const segs = [];
       let totalLen = 0;
@@ -604,7 +984,7 @@
 
       const trail = document.createElementNS(ns, 'polyline');
       trail.setAttribute('fill', 'none');
-      trail.setAttribute('stroke', '#f4c66a');
+      trail.setAttribute('stroke', strokeGold);
       trail.setAttribute('stroke-width', '4.2');
       trail.setAttribute('stroke-linecap', 'round');
       trail.setAttribute('stroke-linejoin', 'round');
@@ -613,14 +993,14 @@
 
       const glow = document.createElementNS(ns, 'circle');
       glow.setAttribute('r', '13');
-      glow.setAttribute('fill', '#f4c66a');
+      glow.setAttribute('fill', strokeGold);
       glow.setAttribute('opacity', '0.25');
       layer.appendChild(glow);
 
       const ball = document.createElementNS(ns, 'circle');
       ball.setAttribute('r', '7');
       ball.setAttribute('fill', '#ffffff');
-      ball.setAttribute('stroke', '#f4c66a');
+      ball.setAttribute('stroke', strokeGold);
       ball.setAttribute('stroke-width', '3.5');
       layer.appendChild(ball);
 
@@ -676,7 +1056,7 @@
             const finalLine = document.createElementNS(ns, 'polyline');
             finalLine.setAttribute('points', pts.map(p => `${p.x},${p.y}`).join(' '));
             finalLine.setAttribute('fill', 'none');
-            finalLine.setAttribute('stroke', '#f4c66a');
+            finalLine.setAttribute('stroke', strokeGold);
             finalLine.setAttribute('stroke-width', '4.2');
             finalLine.setAttribute('stroke-linecap', 'round');
             finalLine.setAttribute('stroke-linejoin', 'round');
@@ -688,7 +1068,7 @@
             endDot.setAttribute('cy', lastPt.y);
             endDot.setAttribute('r', '7');
             endDot.setAttribute('fill', '#ffffff');
-            endDot.setAttribute('stroke', '#f4c66a');
+            endDot.setAttribute('stroke', strokeGold);
             endDot.setAttribute('stroke-width', '3.5');
             finalLayer.appendChild(endDot);
           }
@@ -717,25 +1097,27 @@
   }
 
   try {
-    const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+    const saved = JSON.parse(localStorage.getItem(STORE) || localStorage.getItem('teamRandomLocal_v1') || 'null');
     if(saved){
       players = Array.isArray(saved.players)
-        ? saved.players.filter(p => p && typeof p.name === 'string' && [1,2,3,4].includes(+p.tier)).slice(0,8)
+        ? saved.players.filter(p => p && typeof p.name === 'string' && [1,2,3,4].includes(+p.tier))
         : [];
       mode = saved.mode === 'random' ? 'random' : 'balanced';
+      theme = saved.theme === 'light' ? 'light' : 'dark';
       result = saved.result && Array.isArray(saved.result.teams) && Array.isArray(saved.result.all) ? saved.result : null;
-      if(Array.isArray(saved.revealed) && saved.revealed.length === 8){
+      const totalLen = result ? result.all.length : players.length;
+      if(Array.isArray(saved.revealed) && saved.revealed.length === totalLen){
         revealed = saved.revealed.map(Boolean);
       } else {
-        const rc = Math.min(8, Math.max(0, +saved.revealCount || 0));
-        revealed = Array.from({length:8}, (_, i) => i < rc);
+        const rc = Math.min(totalLen, Math.max(0, +saved.revealCount || 0));
+        revealed = Array.from({length: totalLen}, (_, i) => i < rc);
       }
     }
   } catch(e) {}
 
   document.querySelectorAll('.mode').forEach(el => el.classList.toggle('active', el.dataset.mode === mode));
+  applyTheme(theme, false);
   renderPlayers();
-  drawLadderBase();
   if(result){
     renderResults();
     makeLadder();
